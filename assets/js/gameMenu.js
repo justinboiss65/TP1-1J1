@@ -107,18 +107,10 @@ function gameMenuDisplay() {
   );
   if (!oMuteButton.pressed) {
     buttonStyle1(oGameMenuMuteButtonPos.x, oGameMenuMuteButtonPos.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    if (!bMuted) {
-      oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12, 35, 35);
-    } else {
-      oContext.drawImage(oMuteButton.imageMuted, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12, 35, 35);
-    }
+    oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12, 35, 35);
   } else {
     buttonStyle2(oGameMenuMuteButtonPos.x, oGameMenuMuteButtonPos.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    if (!bMuted) {
-      oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12 + oMuteButton.scale / 10, 35, 35);
-    } else {
-      oContext.drawImage(oMuteButton.imageMuted, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12 + oMuteButton.scale / 10, 35, 35);
-    }
+    oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12 + oMuteButton.scale / 10, 35, 35);
   }
 
   // Bouton de traduction
@@ -198,8 +190,10 @@ function gameMenuDetectMuteClick() {
   let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButtonPos.x, oGameMenuMuteButtonPos.y, oMuteButton.width, oMuteButton.height);
 
   if (bClicked && !bMuted) {
+    oMuteButton.image.src = oMuteButton.srcMuted;
     bMuted = true;
   } else if (bClicked && bMuted) {
+    oMuteButton.image.src = oMuteButton.src;
     bMuted = false;
   }
 }

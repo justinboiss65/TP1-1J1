@@ -98,18 +98,10 @@ function menuLoop() {
   oMuteButton.pressed = detectMouse(nMousePosX, nMousePosY, oMuteButton.x, oMuteButton.y, oMuteButton.width, oMuteButton.height);
   if (!oMuteButton.pressed) {
     buttonStyle1(oMuteButton.x, oMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    if (!bMuted) {
-      oContext.drawImage(oMuteButton.image, oMuteButton.x + 18, oMuteButton.y + 12, 35, 35);
-    } else {
-      oContext.drawImage(oMuteButton.imageMuted, oMuteButton.x + 18, oMuteButton.y + 12, 35, 35);
-    }
+    oContext.drawImage(oMuteButton.image, oMuteButton.x + 18, oMuteButton.y + 12, 35, 35);
   } else {
     buttonStyle2(oMuteButton.x, oMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    if (!bMuted) {
-      oContext.drawImage(oMuteButton.image, oMuteButton.x + 18, oMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
-    } else {
-      oContext.drawImage(oMuteButton.imageMuted, oMuteButton.x + 18, oMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
-    }
+    oContext.drawImage(oMuteButton.image, oMuteButton.x + 18, oMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
   }
 
   // Bouton de traduction
@@ -164,8 +156,10 @@ function detectMuteClick() {
   let bMuteClicked = detectMouse(nMousePosX, nMousePosY, oMuteButton.x, oMuteButton.y, oMuteButton.width, oMuteButton.height);
 
   if (bMuteClicked && !bMuted) {
+    oMuteButton.image.src = oMuteButton.srcMuted;
     bMuted = true;
   } else if (bMuteClicked && bMuted) {
+    oMuteButton.image.src = oMuteButton.src;
     bMuted = false;
   }
 }
@@ -202,5 +196,6 @@ function detectPlayClick() {
     sGameStatus = "game";
   }
 }
+
 
 function menuOnKeyUp(event) {}

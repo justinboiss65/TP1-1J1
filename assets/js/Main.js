@@ -31,11 +31,9 @@ let oMuteButton = {
   pressed: false,
   image: new Image(),
   src: "./assets/img/speaker.svg",
-  imageMuted: new Image(),
   srcMuted: "./assets/img/mute.svg",
 };
-oMuteButton.image.src = oMuteButton.src;
-oMuteButton.imageMuted.src = oMuteButton.srcMuted;
+oMuteButton.image.src = oMuteButton.srcMuted;
 
 let oTransButton = {
   width: 70,
@@ -46,44 +44,45 @@ let oTransButton = {
   pressed: false,
 };
 
-let oButtonStyle1 = {
-  1: {
+let oButtonStyle1 = [
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/1.svg",
   },
-  2: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/2.jpg",
   },
-  3: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/3.svg",
   },
-  4: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/4.jpg",
   },
-  5: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/5.jpg",
   },
-  6: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/6.jpg",
   },
-  7: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/7.svg",
   },
-  8: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/8.jpg",
   },
-  9: {
+  {
     image: new Image(),
     src: "./assets/img/button1Layout/9.svg",
   },
-};
+];
+oButtonStyle1[0].image.src = oButtonStyle1[0].src;
 oButtonStyle1[1].image.src = oButtonStyle1[1].src;
 oButtonStyle1[2].image.src = oButtonStyle1[2].src;
 oButtonStyle1[3].image.src = oButtonStyle1[3].src;
@@ -92,46 +91,46 @@ oButtonStyle1[5].image.src = oButtonStyle1[5].src;
 oButtonStyle1[6].image.src = oButtonStyle1[6].src;
 oButtonStyle1[7].image.src = oButtonStyle1[7].src;
 oButtonStyle1[8].image.src = oButtonStyle1[8].src;
-oButtonStyle1[9].image.src = oButtonStyle1[9].src;
 
-let oButtonStyle2 = {
-  1: {
+let oButtonStyle2 = [
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/1.svg",
   },
-  2: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/2.jpg",
   },
-  3: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/3.svg",
   },
-  4: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/4.jpg",
   },
-  5: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/5.jpg",
   },
-  6: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/6.jpg",
   },
-  7: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/7.svg",
   },
-  8: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/8.png",
   },
-  9: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/9.svg",
   },
-};
+];
+oButtonStyle2[0].image.src = oButtonStyle2[0].src;
 oButtonStyle2[1].image.src = oButtonStyle2[1].src;
 oButtonStyle2[2].image.src = oButtonStyle2[2].src;
 oButtonStyle2[3].image.src = oButtonStyle2[3].src;
@@ -140,46 +139,46 @@ oButtonStyle2[5].image.src = oButtonStyle2[5].src;
 oButtonStyle2[6].image.src = oButtonStyle2[6].src;
 oButtonStyle2[7].image.src = oButtonStyle2[7].src;
 oButtonStyle2[8].image.src = oButtonStyle2[8].src;
-oButtonStyle2[9].image.src = oButtonStyle2[9].src;
 
-let oButtonStyle2ol = {
-  1: {
+let oButtonStyle2ol = [
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/1_ol.svg",
   },
-  2: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/square_ol.jpg",
   },
-  3: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/3_ol.svg",
   },
-  4: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/square_ol.jpg",
   },
-  5: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/square_ol.jpg",
   },
-  6: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/square_ol.jpg",
   },
-  7: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/7_ol.svg",
   },
-  8: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/8_ol.png",
   },
-  9: {
+  {
     image: new Image(),
     src: "./assets/img/button2Layout/9_ol.svg",
   },
-};
+];
+oButtonStyle2ol[0].image.src = oButtonStyle2ol[0].src;
 oButtonStyle2ol[1].image.src = oButtonStyle2ol[1].src;
 oButtonStyle2ol[2].image.src = oButtonStyle2ol[2].src;
 oButtonStyle2ol[3].image.src = oButtonStyle2ol[3].src;
@@ -188,7 +187,6 @@ oButtonStyle2ol[5].image.src = oButtonStyle2ol[5].src;
 oButtonStyle2ol[6].image.src = oButtonStyle2ol[6].src;
 oButtonStyle2ol[7].image.src = oButtonStyle2ol[7].src;
 oButtonStyle2ol[8].image.src = oButtonStyle2ol[8].src;
-oButtonStyle2ol[9].image.src = oButtonStyle2ol[9].src;
 
 let oGameBg = new Image();
 oGameBg.src = "./assets/img/game_bg.webp";
@@ -269,35 +267,35 @@ function onMouseMove(event) {
 }
 
 function buttonStyle1(x, y, width, height, scale) {
-  oContext.drawImage(oButtonStyle1[1].image, x, y, scale, scale);
-  oContext.drawImage(oButtonStyle1[2].image, x + scale, y, width - 2 * scale, scale);
-  oContext.drawImage(oButtonStyle1[3].image, x + width - scale, y, scale, scale);
-  oContext.drawImage(oButtonStyle1[4].image, x, y + scale, scale, height - scale * 2);
-  oContext.drawImage(oButtonStyle1[5].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(oButtonStyle1[6].image, x + width - scale, y + scale, scale, height - scale * 2);
-  oContext.drawImage(oButtonStyle1[7].image, x, y + height - scale, scale, scale);
-  oContext.drawImage(oButtonStyle1[8].image, x + scale, y + height - scale, width - scale * 2, scale);
-  oContext.drawImage(oButtonStyle1[9].image, x + width - scale, y + height - scale, scale, scale);
+  oContext.drawImage(oButtonStyle1[0].image, x, y, scale, scale);
+  oContext.drawImage(oButtonStyle1[1].image, x + scale, y, width - 2 * scale, scale);
+  oContext.drawImage(oButtonStyle1[2].image, x + width - scale, y, scale, scale);
+  oContext.drawImage(oButtonStyle1[3].image, x, y + scale, scale, height - scale * 2);
+  oContext.drawImage(oButtonStyle1[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  oContext.drawImage(oButtonStyle1[5].image, x + width - scale, y + scale, scale, height - scale * 2);
+  oContext.drawImage(oButtonStyle1[6].image, x, y + height - scale, scale, scale);
+  oContext.drawImage(oButtonStyle1[7].image, x + scale, y + height - scale, width - scale * 2, scale);
+  oContext.drawImage(oButtonStyle1[8].image, x + width - scale, y + height - scale, scale, scale);
 }
 function buttonStyle2(x, y, width, height, scale) {
   y = y + scale / 10;
-  oContext.drawImage(oButtonStyle2ol[1].image, x - scale / 10, y - scale / 10, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(oButtonStyle2ol[2].image, x + scale, y - scale / 10, width - scale * 2, scale + scale / 10);
-  oContext.drawImage(oButtonStyle2ol[3].image, x + width - scale, y - scale / 10, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(oButtonStyle2ol[4].image, x - scale / 10, y + scale, scale + scale / 10, height - scale * 2);
-  oContext.drawImage(oButtonStyle2ol[5].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(oButtonStyle2ol[6].image, x + width - scale, y + scale, scale + scale / 10, height - scale * 2);
-  oContext.drawImage(oButtonStyle2ol[7].image, x - scale / 10, y + height - scale, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(oButtonStyle2ol[8].image, x + scale, y + height - scale, width - scale * 2, scale + scale / 10);
-  oContext.drawImage(oButtonStyle2ol[9].image, x + width - scale, y + height - scale, scale + scale / 10, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[0].image, x - scale / 10, y - scale / 10, scale + scale / 10, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[1].image, x + scale, y - scale / 10, width - scale * 2, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[2].image, x + width - scale, y - scale / 10, scale + scale / 10, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[3].image, x - scale / 10, y + scale, scale + scale / 10, height - scale * 2);
+  oContext.drawImage(oButtonStyle2ol[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  oContext.drawImage(oButtonStyle2ol[5].image, x + width - scale, y + scale, scale + scale / 10, height - scale * 2);
+  oContext.drawImage(oButtonStyle2ol[6].image, x - scale / 10, y + height - scale, scale + scale / 10, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[7].image, x + scale, y + height - scale, width - scale * 2, scale + scale / 10);
+  oContext.drawImage(oButtonStyle2ol[8].image, x + width - scale, y + height - scale, scale + scale / 10, scale + scale / 10);
 
-  oContext.drawImage(oButtonStyle2[1].image, x, y, scale, scale);
-  oContext.drawImage(oButtonStyle2[2].image, x + scale, y, width - scale * 2, scale);
-  oContext.drawImage(oButtonStyle2[3].image, x + width - scale, y, scale, scale);
-  oContext.drawImage(oButtonStyle2[4].image, x, y + scale, scale, height - scale * 2);
-  oContext.drawImage(oButtonStyle2[5].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(oButtonStyle2[6].image, x + width - scale, y + scale, scale, height - scale * 2);
-  oContext.drawImage(oButtonStyle2[7].image, x, y + height - scale, scale, scale);
-  oContext.drawImage(oButtonStyle2[8].image, x + scale, y + height - scale, width - scale * 2, scale);
-  oContext.drawImage(oButtonStyle2[9].image, x + width - scale, y + height - scale, scale, scale);
+  oContext.drawImage(oButtonStyle2[0].image, x, y, scale, scale);
+  oContext.drawImage(oButtonStyle2[1].image, x + scale, y, width - scale * 2, scale);
+  oContext.drawImage(oButtonStyle2[2].image, x + width - scale, y, scale, scale);
+  oContext.drawImage(oButtonStyle2[3].image, x, y + scale, scale, height - scale * 2);
+  oContext.drawImage(oButtonStyle2[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  oContext.drawImage(oButtonStyle2[5].image, x + width - scale, y + scale, scale, height - scale * 2);
+  oContext.drawImage(oButtonStyle2[6].image, x, y + height - scale, scale, scale);
+  oContext.drawImage(oButtonStyle2[7].image, x + scale, y + height - scale, width - scale * 2, scale);
+  oContext.drawImage(oButtonStyle2[8].image, x + width - scale, y + height - scale, scale, scale);
 }
