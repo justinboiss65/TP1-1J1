@@ -37,11 +37,11 @@ function loadTranslations(lang) {
       menuPlay: "Играть",
       menuSetting: "Настройки",
       gameMenuQuit: "Выйти",
-      coder: "Переводы:: Boissonneault Justin",
-      asseter: "Ресурсы:: Boissonneault Justin",
-      mather: "Помощь с математикой:: Delattre Stéphane",
-      translator: "Код::",
-      translator1: "Boissonneault Justin",
+      coder: "Код: Justin Boissonneault",
+      asseter: "Ресурсы: Justin Boissonneault",
+      mather: "Помощь с математикой:: Stéphane Delattre",
+      translator: "Переводы:",
+      translator1: "Justin Boissonneault",
       translator2: "davthegl1tchy0ne",
     };
   }
