@@ -124,26 +124,13 @@ function drawGameMenuBar() {
 function gameDrawRedButton() {
   let bHover = false;
   if (sGameStatus === "game") {
-    bHover = detectMouse(nMousePosX, nMousePosY, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
+    bHover = detectMouse(nMousePosX, nMousePosY, oRedButton);
   }
 
   if (bHover) {
     oContext.drawImage(oRedButton.imagePressed, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
   } else {
     oContext.drawImage(oRedButton.image, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
-  }
-}
-
-function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
-  if (
-    nMousePosX >= nObjectX &&
-    nMousePosY + ((nObjectY + 57) * nMousePosX) / 38 <= ((nObjectX + 90) * (nObjectY + 57)) / 38 &&
-    nMousePosY >= nObjectY &&
-    nMousePosY <= nObjectY + nObjectHeight
-  ) {
-    return true;
-  } else {
-    return false;
   }
 }
 

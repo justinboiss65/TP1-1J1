@@ -219,8 +219,21 @@ function globalLoop() {
   }
 }
 
-function detectMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
-  if (nMousePosX >= nObjectX && nMousePosX <= nObjectX + nObjectWidth && nMousePosY >= nObjectY && nMousePosY <= nObjectY + nObjectHeight) {
+function detectMouse(nMousePosX, nMousePosY, object) {
+  if (nMousePosX >= object.x && nMousePosX <= object.x + object.width && nMousePosY >= object.y && nMousePosY <= object.y + object.height) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
+  if (
+    nMousePosX >= nObjectX &&
+    nMousePosY + ((nObjectY + 57) * nMousePosX) / 38 <= ((nObjectX + 90) * (nObjectY + 57)) / 38 &&
+    nMousePosY >= nObjectY &&
+    nMousePosY <= nObjectY + nObjectHeight
+  ) {
     return true;
   } else {
     return false;
