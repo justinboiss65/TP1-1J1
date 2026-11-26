@@ -7,17 +7,23 @@ let oGameMenuMenuButton = {
   pressed: false,
 };
 
-let oGameMenuMuteButtonPos = {
+let oGameMenuMuteButton = {
+  width: 70,
+  height: 60,
   x: 220,
   y: 500,
 };
 
-let oGameMenuTransButtonPos = {
+let oGameMenuTransButton = {
+  width: 70,
+  height: 60,
   x: 310,
   y: 500,
 };
 
-let oGameMenuCreditButtonPos = {
+let oGameMenuCreditButton = {
+  width: 160,
+  height: 60,
   x: 400,
   y: 500,
 };
@@ -63,49 +69,45 @@ function gameMenuDisplay() {
   }
 
   // Bouton de crédits
-  oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButtonPos);
+  oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
   if (!oCreditButton.pressed) {
-    buttonStyle1(oGameMenuCreditButtonPos.x, oGameMenuCreditButtonPos.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
+    buttonStyle1(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
     oContext.fillStyle = "#aeb6df";
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(oTrans.credit, oGameMenuCreditButtonPos.x + oCreditButton.width / 2 + 2, oGameMenuCreditButtonPos.y + 37);
+    oContext.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37);
   } else {
-    buttonStyle2(oGameMenuCreditButtonPos.x, oGameMenuCreditButtonPos.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
+    buttonStyle2(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
     oContext.fillStyle = "#aeb6df";
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(
-      oTrans.credit,
-      oGameMenuCreditButtonPos.x + oCreditButton.width / 2 + 2,
-      oGameMenuCreditButtonPos.y + 37 + oCreditButton.scale / 10,
-    );
+    oContext.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37 + oCreditButton.scale / 10);
   }
 
   // Bouton couper l'audio
-  oMuteButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButtonPos);
+  oMuteButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButton);
   if (!oMuteButton.pressed) {
-    buttonStyle1(oGameMenuMuteButtonPos.x, oGameMenuMuteButtonPos.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12, 35, 35);
+    buttonStyle1(oGameMenuMuteButton.x, oGameMenuMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
+    oContext.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12, 35, 35);
   } else {
-    buttonStyle2(oGameMenuMuteButtonPos.x, oGameMenuMuteButtonPos.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    oContext.drawImage(oMuteButton.image, oGameMenuMuteButtonPos.x + 18, oGameMenuMuteButtonPos.y + 12 + oMuteButton.scale / 10, 35, 35);
+    buttonStyle2(oGameMenuMuteButton.x, oGameMenuMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
+    oContext.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
   }
 
   // Bouton de traduction
-  oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButtonPos);
+  oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
   if (!oTransButton.pressed) {
-    buttonStyle1(oGameMenuTransButtonPos.x, oGameMenuTransButtonPos.y, oTransButton.width, oTransButton.height, oTransButton.scale);
+    buttonStyle1(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
     oContext.fillStyle = "#aeb6df";
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(oTrans.lang, oGameMenuTransButtonPos.x + oTransButton.width / 2 + 2, oGameMenuTransButtonPos.y + 37);
+    oContext.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37);
   } else {
-    buttonStyle2(oGameMenuTransButtonPos.x, oGameMenuTransButtonPos.y, oTransButton.width, oTransButton.height, oTransButton.scale);
+    buttonStyle2(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
     oContext.fillStyle = "#aeb6df";
     oContext.textAlign = "center";
     oContext.font = "bold 25px 'Kenney Future'";
-    oContext.fillText(oTrans.lang, oGameMenuTransButtonPos.x + oTransButton.width / 2 + 2, oGameMenuTransButtonPos.y + 37 + oTransButton.scale / 10);
+    oContext.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37 + oTransButton.scale / 10);
   }
 
   // Title
@@ -152,7 +154,7 @@ function gameMenuQuitOnClick() {
 }
 
 function gameMenuDetectMuteClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButtonPos);
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButton);
 
   if (bClicked && !bMuted) {
     oMuteButton.image.src = oMuteButton.srcMuted;
@@ -164,7 +166,7 @@ function gameMenuDetectMuteClick() {
 }
 
 function gameMenuDetectTransClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButtonPos);
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
 
   if (bClicked && lang === "fr") {
     lang = "en";
@@ -177,18 +179,11 @@ function gameMenuDetectTransClick() {
 }
 
 function gameMenuCreditsOnClick() {
-  let bClicked = detectMouse(
-    nMousePosX,
-    nMousePosY,
-    oGameMenuCreditButtonPos.x,
-    oGameMenuCreditButtonPos.y,
-    oCreditButton.width,
-    oCreditButton.height,
-  );
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
 
   if (bClicked) {
     sGameStatus = "credits";
-    sCreditsSource = "game";
+    sPageSource = "game";
   }
 }
 

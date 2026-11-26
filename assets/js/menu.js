@@ -186,7 +186,7 @@ function menuCreditsOnClick() {
 
   if (bClicked) {
     sGameStatus = "credits";
-    sCreditsSource = "menu";
+    sPageSource = "menu";
   }
 }
 

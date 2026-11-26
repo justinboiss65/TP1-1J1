@@ -1,4 +1,4 @@
-let sCreditsSource;
+let sPageSource;
 
 function creditsLoop() {
   oContext.drawImage(oGameBg, 0, 0);
@@ -24,7 +24,7 @@ function creditsOnClick() {
   let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
-    if (sCreditsSource === "game") {
+    if (sPageSource === "game") {
       sGameStatus = "gameMenu";
     } else {
       sGameStatus = "menu";
@@ -34,7 +34,7 @@ function creditsOnClick() {
 
 function creditsOnKeyUp(event) {
   if (event.key === "Escape") {
-    if (sCreditsSource === "game") {
+    if (sPageSource === "game") {
       sGameStatus = "gameMenu";
     } else {
       sGameStatus = "menu";
