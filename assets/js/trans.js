@@ -12,16 +12,18 @@ function loadTranslations(lang) {
       coder: "Code by: Justin Boissonneault",
       asseter: "Assets by: Justin Boissonneault",
       mather: "Math helper: Stéphane Delattre",
-      translator: "Translation by :",
+      translator: "Translation by:",
       translator1: "Justin Boissonneault",
       translator2: "davthegl1tchy0ne",
+      paramMusic: "Music:",
+      paramSound: "Sound:",
     };
   } else if (lang == "fr") {
     oTrans = {
       lang: "fr",
       credit: "Crédits",
       menuPlay: "Jouer",
-      menuSetting: "Paramètre",
+      menuSetting: "Paramètres",
       gameMenuQuit: "Quitter",
       coder: "Code par : Justin Boissonneault",
       asseter: "Ressources par : Justin Boissonneault",
@@ -29,6 +31,8 @@ function loadTranslations(lang) {
       translator: "Traductions par :",
       translator1: "Justin Boissonneault",
       translator2: "davthegl1tchy0ne",
+      paramMusic: "Musique :",
+      paramSound: "Effets sonores :",
     };
   } else if (lang == "ru") {
     oTrans = {

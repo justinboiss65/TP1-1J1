@@ -51,32 +51,25 @@ function menuLoop() {
     oContext.fillText(oTrans.menuPlay, oMenuPlayButton.x + oMenuPlayButton.width / 2, oMenuPlayButton.y + 65 + oMenuPlayButton.scale / 10);
   }
 
-  // // Bouton de paramêtre
-  // oMenuSettingButton.pressed = detectMouse(
-  //   nMousePosX,
-  //   nMousePosY,
-  //   oMenuSettingButton.x,
-  //   oMenuSettingButton.y,
-  //   oMenuSettingButton.width,
-  //   oMenuSettingButton.height,
-  // );
-  // if (!oMenuSettingButton.pressed) {
-  //   buttonStyle1(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-  //   oContext.fillStyle = "#aeb6df";
-  //   oContext.textAlign = "center";
-  //   oContext.font = "bold 50px " + sSansSerif;
-  //   oContext.fillText(oTrans.menuSetting, oMenuSettingButton.x + oMenuSettingButton.width / 2, oMenuSettingButton.y + 65);
-  // } else {
-  //   buttonStyle2(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-  //   oContext.fillStyle = "#aeb6df";
-  //   oContext.textAlign = "center";
-  //   oContext.font = "bold 50px " + sSansSerif;
-  //   oContext.fillText(
-  //     oTrans.menuSetting,
-  //     oMenuSettingButton.x + oMenuSettingButton.width / 2,
-  //     oMenuSettingButton.y + 65 + oMenuSettingButton.scale / 10,
-  //   );
-  // }
+  // Bouton de paramêtre
+  oMenuSettingButton.pressed = detectMouse(nMousePosX, nMousePosY, oMenuSettingButton);
+  if (!oMenuSettingButton.pressed) {
+    buttonStyle1(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
+    oContext.fillStyle = "#aeb6df";
+    oContext.textAlign = "center";
+    oContext.font = "bold 50px " + sSansSerif;
+    oContext.fillText(oTrans.menuSetting, oMenuSettingButton.x + oMenuSettingButton.width / 2, oMenuSettingButton.y + 65);
+  } else {
+    buttonStyle2(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
+    oContext.fillStyle = "#aeb6df";
+    oContext.textAlign = "center";
+    oContext.font = "bold 50px " + sSansSerif;
+    oContext.fillText(
+      oTrans.menuSetting,
+      oMenuSettingButton.x + oMenuSettingButton.width / 2,
+      oMenuSettingButton.y + 65 + oMenuSettingButton.scale / 10,
+    );
+  }
 
   // Bouton de crédits
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oCreditButton);
@@ -150,7 +143,7 @@ function menuOnCick() {
   menuCreditsOnClick();
 
   detectPlayClick();
-  detectSettingsClick();
+  menuSettingOnClick();
 }
 
 function detectMuteClick() {
@@ -198,5 +191,16 @@ function detectPlayClick() {
   }
 }
 
+function menuSettingOnClick() {
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oMenuSettingButton);
 
+  if (bClicked) {
+    sGameStatus = "settings";
+    sPageSource = "menu";
+  }
+}
+
+//------------------------//
+// LORSQUE TOUCHE RELACHÉ //
+//------------------------//
 function menuOnKeyUp(event) {}

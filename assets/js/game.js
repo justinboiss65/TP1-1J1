@@ -134,9 +134,9 @@ function gameDrawRedButton() {
   }
 }
 
-//---------------//
-// GAME ON CLICK //
-//---------------//
+//----------------//
+// LORSQUE CLIQUE //
+//----------------//
 function gameOnClick() {
   gameMenuClickDetect();
 }
@@ -153,6 +153,9 @@ function gameMenuClickDetect() {
   }
 }
 
+//------------------------//
+// LORSQUE TOUCHE RELACHÉ //
+//------------------------//
 function gameOnKeyUp(event) {
   if (event.key === "Escape") {
     sGameStatus = "gameMenu";

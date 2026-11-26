@@ -1,5 +1,3 @@
-let sPageSource;
-
 function creditsLoop() {
   oContext.drawImage(oGameBg, 0, 0);
 
@@ -20,6 +18,9 @@ function creditsLoop() {
   drawGameMenuX();
 }
 
+//----------------//
+// LORSQUE CLIQUE //
+//----------------//
 function creditsOnClick() {
   let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
@@ -32,6 +33,9 @@ function creditsOnClick() {
   }
 }
 
+//------------------------//
+// LORSQUE TOUCHE RELACHÉ //
+//------------------------//
 function creditsOnKeyUp(event) {
   if (event.key === "Escape") {
     if (sPageSource === "game") {

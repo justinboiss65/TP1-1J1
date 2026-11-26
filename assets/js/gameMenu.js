@@ -1,6 +1,15 @@
 let oGameMenuMenuButton = {
   width: 500,
   height: 100,
+  x: 160,
+  y: 350,
+  scale: 50,
+  pressed: false,
+};
+
+let oGameMenuSettingButton = {
+  width: 500,
+  height: 100,
   x: 175,
   y: 225,
   scale: 50,
@@ -68,6 +77,38 @@ function gameMenuDisplay() {
     );
   }
 
+  // Bouton de paramêtre
+  oGameMenuSettingButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuSettingButton);
+  if (!oGameMenuSettingButton.pressed) {
+    buttonStyle1(
+      oGameMenuSettingButton.x,
+      oGameMenuSettingButton.y,
+      oGameMenuSettingButton.width,
+      oGameMenuSettingButton.height,
+      oGameMenuSettingButton.scale,
+    );
+    oContext.fillStyle = "#aeb6df";
+    oContext.textAlign = "center";
+    oContext.font = "bold 50px " + sSansSerif;
+    oContext.fillText(oTrans.menuSetting, oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2, oGameMenuSettingButton.y + 65);
+  } else {
+    buttonStyle2(
+      oGameMenuSettingButton.x,
+      oGameMenuSettingButton.y,
+      oGameMenuSettingButton.width,
+      oGameMenuSettingButton.height,
+      oGameMenuSettingButton.scale,
+    );
+    oContext.fillStyle = "#aeb6df";
+    oContext.textAlign = "center";
+    oContext.font = "bold 50px " + sSansSerif;
+    oContext.fillText(
+      oTrans.menuSetting,
+      oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2,
+      oGameMenuSettingButton.y + 65 + oGameMenuSettingButton.scale / 10,
+    );
+  }
+
   // Bouton de crédits
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
   if (!oCreditButton.pressed) {
@@ -130,15 +171,16 @@ function drawGameMenuX() {
   }
 }
 
-//--------------------//
-// GAME MENU ON CLICK //
-//--------------------//
+//----------------//
+// LORSQUE CLIQUE //
+//----------------//
 function gameMenuOnClick() {
   gameMenuClickDetect();
 
   gameMenuQuitOnClick();
 
   detectPlayClick();
+  gameMenuSettingOnClick();
 
   gameMenuDetectMuteClick();
   gameMenuDetectTransClick();
@@ -150,6 +192,14 @@ function gameMenuQuitOnClick() {
 
   if (bClicked) {
     sGameStatus = "menu";
+  }
+}
+function gameMenuSettingOnClick() {
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuSettingButton);
+
+  if (bClicked) {
+    sGameStatus = "settings";
+    sPageSource = "game";
   }
 }
 
@@ -187,6 +237,9 @@ function gameMenuCreditsOnClick() {
   }
 }
 
+//------------------------//
+// LORSQUE TOUCHE RELACHÉ //
+//------------------------//
 function gameMenuOnKeyUp(event) {
   if (event.key === "Escape") {
     sGameStatus = "game";

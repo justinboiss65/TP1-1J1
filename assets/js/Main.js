@@ -1,12 +1,16 @@
 const oCanvas = document.getElementById("canvas");
 const oContext = oCanvas.getContext("2d");
 
-let sGameStatus = "menu"; // menu, game, gameMenu
+let sGameStatus = "menu"; // menu, game, gameMenu, settings
+let sPageSource; // "menu", "game"
 
 let nMousePosX;
 let nMousePosY;
+let bMouseDown = false;
 
 let bMuted = true;
+let nMusicVolume = 1;
+let nSoundVolume = 1;
 
 let lang = "fr"; // fr, en, ru
 let oTrans = loadTranslations(lang);
@@ -195,8 +199,11 @@ window.addEventListener("load", init);
 
 function init() {
   menuInit();
+  settingsInit();
   oCanvas.addEventListener("click", onClick);
   oCanvas.addEventListener("mousemove", onMouseMove);
+  window.addEventListener("mousedown", onMouseDown);
+  window.addEventListener("mouseup", onMouseUp);
   window.addEventListener("keyup", onKeyUp);
 
   setInterval(globalLoop, 1000 / 60);
@@ -209,6 +216,9 @@ function globalLoop() {
       break;
     case "credits":
       creditsLoop();
+      break;
+    case "settings":
+      settingsLoop();
       break;
     case "game":
       gameLoop();
@@ -248,6 +258,9 @@ function onClick() {
     case "credits":
       creditsOnClick();
       break;
+    case "settings":
+      settingsOnClick();
+      break;
     case "game":
       gameOnClick();
       break;
@@ -265,6 +278,9 @@ function onKeyUp(event) {
     case "credits":
       creditsOnKeyUp(event);
       break;
+    case "settings":
+      settingsOnKeyUp(event);
+      break;
     case "game":
       gameOnKeyUp(event);
       break;
@@ -277,6 +293,31 @@ function onKeyUp(event) {
 function onMouseMove(event) {
   nMousePosX = event.offsetX;
   nMousePosY = event.offsetY;
+
+  if (bMouseDown) {
+    musicSliderOnMouseDown();
+  }
+}
+
+function onMouseDown() {
+  bMouseDown = true;
+
+  if (sGameStatus === "settings") {
+    if (detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider)) {
+      oParamMusicSlider.slider.selected = true;
+    }
+    if (detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider)) {
+      oParamSoundSlider.slider.selected = true;
+    }
+  }
+}
+
+function onMouseUp() {
+  bMouseDown = false;
+
+  if (sGameStatus === "settings") {
+    settingsOnMouseUp();
+  }
 }
 
 function buttonStyle1(x, y, width, height, scale) {
