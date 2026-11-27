@@ -4,7 +4,7 @@
 let oParamMusicSlider = {
   x: 320,
   y: 210,
-  width: 360,
+  width: 400,
   height: 5,
   slider: {
     x: 0,
@@ -18,7 +18,7 @@ let oParamMusicSlider = {
 let oParamSoundSlider = {
   x: 320,
   y: 260,
-  width: 360,
+  width: 400,
   height: 5,
   slider: {
     x: 0,
@@ -33,10 +33,10 @@ let oParamSoundSlider = {
 // INITIALISATION //
 //----------------//
 function settingsInit() {
-  oParamMusicSlider.slider.x = oParamMusicSlider.x + 40 * (nMusicVolume * 10 - 1) - 20;
+  oParamMusicSlider.slider.x = oParamMusicSlider.x + 40 * (nMusicVolume * 10) - 20;
   oParamMusicSlider.slider.y = oParamMusicSlider.y + 2 - 20;
 
-  oParamSoundSlider.slider.x = oParamSoundSlider.x + 40 * (nSoundVolume * 10 - 1) - 20;
+  oParamSoundSlider.slider.x = oParamSoundSlider.x + 40 * (nSoundVolume * 10) - 20;
   oParamSoundSlider.slider.y = oParamSoundSlider.y + 2 - 20;
 }
 
@@ -65,7 +65,9 @@ function paramDrawMusic() {
   oContext.fillStyle = "#551b8c";
   oContext.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
-  oContext.fillStyle = "#892be4";
+  oContext.fillStyle = "#aeb6df";
+  oContext.strokeStyle = "#892be4";
+  oContext.lineWidth = 4;
   oContext.beginPath();
   oContext.moveTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y);
   oContext.lineTo(oParamMusicSlider.slider.x + 40, oParamMusicSlider.slider.y + 20);
@@ -73,18 +75,21 @@ function paramDrawMusic() {
   oContext.lineTo(oParamMusicSlider.slider.x, oParamMusicSlider.slider.y + 20);
   oContext.closePath();
   oContext.fill();
+  oContext.stroke();
 
   oContext.font = "20px " + sSansSerif;
   oContext.fillStyle = "#aeb6df";
   oContext.textAlign = "right";
-  oContext.fillText(`${nMusicVolume * 10}0%`, 765, 220);
+  oContext.fillText(`${nMusicVolume * 100}%`, 810, 220);
 }
 
 function paramDrawSound() {
   oContext.fillStyle = "#551b8c";
   oContext.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
-  oContext.fillStyle = "#892be4";
+  oContext.fillStyle = "#aeb6df";
+  oContext.strokeStyle = "#892be4";
+  oContext.lineWidth = 4;
   oContext.beginPath();
   oContext.moveTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y);
   oContext.lineTo(oParamSoundSlider.slider.x + 40, oParamSoundSlider.slider.y + 20);
@@ -92,11 +97,12 @@ function paramDrawSound() {
   oContext.lineTo(oParamSoundSlider.slider.x, oParamSoundSlider.slider.y + 20);
   oContext.closePath();
   oContext.fill();
+  oContext.stroke();
 
   oContext.font = "20px " + sSansSerif;
   oContext.fillStyle = "#aeb6df";
   oContext.textAlign = "right";
-  oContext.fillText(`${nSoundVolume * 10}0%`, 765, 270);
+  oContext.fillText(`${nSoundVolume * 100}%`, 810, 270);
 }
 
 //----------------//
@@ -104,6 +110,8 @@ function paramDrawSound() {
 //----------------//
 function settingsOnClick() {
   settingsXOnClick();
+  settingsMoveMusicSliders();
+  settingsMoveSoundSliders();
 }
 
 function settingsXOnClick() {
@@ -118,15 +126,42 @@ function settingsXOnClick() {
   }
 }
 
-function musicSliderOnMouseDown() {
-  if (oParamMusicSlider.slider.selected && nMousePosX > oParamMusicSlider.x && nMousePosX < oParamMusicSlider.x + oParamMusicSlider.width) {
+function settingsMoveMusicSliders() {
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider);
+
+  if (bClicked) {
     oParamMusicSlider.slider.x = nMousePosX - 20;
-    nMusicVolume = (Math.round((oParamMusicSlider.slider.x + 20 - oParamMusicSlider.x) / 40) + 1) / 10;
+    nMusicVolume = Math.round((oParamMusicSlider.slider.x + 20 - oParamMusicSlider.x) / 40) / 10;
+  }
+}
+function settingsMoveSoundSliders() {
+  let bClicked = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider);
+
+  if (bClicked) {
+    oParamSoundSlider.slider.x = nMousePosX - 20;
+    nSoundVolume = Math.round((oParamSoundSlider.slider.x + 20 - oParamSoundSlider.x) / 40) / 10;
+  }
+}
+
+function musicSliderOnMouseDown() {
+  if (oParamMusicSlider.slider.selected) {
+    oParamMusicSlider.slider.x = nMousePosX - 20;
+    if (oParamMusicSlider.slider.x + 20 < oParamMusicSlider.x) {
+      oParamMusicSlider.slider.x = oParamMusicSlider.x - 20;
+    } else if (oParamMusicSlider.slider.x + 20 > oParamMusicSlider.x + oParamMusicSlider.width) {
+      oParamMusicSlider.slider.x = oParamMusicSlider.x + oParamMusicSlider.width - 20;
+    }
+    nMusicVolume = Math.round((oParamMusicSlider.slider.x + 20 - oParamMusicSlider.x) / 40) / 10;
   }
 
-  if (oParamSoundSlider.slider.selected && nMousePosX > oParamSoundSlider.x && nMousePosX < oParamSoundSlider.x + oParamSoundSlider.width) {
+  if (oParamSoundSlider.slider.selected) {
     oParamSoundSlider.slider.x = nMousePosX - 20;
-    nSoundVolume = (Math.round((oParamSoundSlider.slider.x + 20 - oParamSoundSlider.x) / 40) + 1) / 10;
+    if (oParamSoundSlider.slider.x + 20 < oParamSoundSlider.x) {
+      oParamSoundSlider.slider.x = oParamSoundSlider.x - 20;
+    } else if (oParamSoundSlider.slider.x + 20 > oParamSoundSlider.x + oParamSoundSlider.width) {
+      oParamSoundSlider.slider.x = oParamSoundSlider.x + oParamSoundSlider.width - 20;
+    }
+    nSoundVolume = Math.round((oParamSoundSlider.slider.x + 20 - oParamSoundSlider.x) / 40) / 10;
   }
 }
 
