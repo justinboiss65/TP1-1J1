@@ -179,7 +179,6 @@ function gameMenuOnClick() {
 
   gameMenuQuitOnClick();
 
-  detectPlayClick();
   gameMenuSettingOnClick();
 
   gameMenuDetectMuteClick();
