@@ -18,6 +18,7 @@ let oRedButton = {
   imagePressed: new Image(),
   srcPressed: "./assets/img/red_button_pressed.svg",
 };
+// TODO
 oRedButton.image.src = oRedButton.src;
 oRedButton.imagePressed.src = oRedButton.srcPressed;
 
@@ -57,6 +58,62 @@ let oCable3 = {
 };
 oCable3.image.src = oCable3.src;
 
+let oGameImageTimeeDisplay = {
+  pos: [
+    {
+      x: 15,
+      y: 84,
+      width: 128,
+      height: 85,
+    },
+    {
+      x: 15,
+      y: 258,
+      width: 128,
+      height: 85,
+    },
+    {
+      x: 15,
+      y: 430,
+      width: 128,
+      height: 85,
+    },
+  ],
+  image: new Image(),
+  src: "./assets/img/screens/tim-eeDisplay.webp",
+  srcHover: "./assets/img/screens/tim-eeDisplayHover.webp",
+};
+oGameImageTimeeDisplay.image.src = oGameImageTimeeDisplay.srcHover;
+oGameImageTimeeDisplay.image.src = oGameImageTimeeDisplay.src;
+
+let oGameImageTimeeInfoDisplay = {
+  pos: [
+    {
+      x: 15,
+      y: 196,
+      width: 128,
+      height: 27,
+    },
+    {
+      x: 15,
+      y: 370,
+      width: 128,
+      height: 27,
+    },
+    {
+      x: 15,
+      y: 542,
+      width: 128,
+      height: 27,
+    },
+  ],
+  image: new Image(),
+  src: "./assets/img/screens/tim-eeUpDisplay.webp",
+  srcHover: "./assets/img/screens/tim-eeUpDisplayHover.webp",
+};
+oGameImageTimeeInfoDisplay.image.src = oGameImageTimeeInfoDisplay.srcHover;
+oGameImageTimeeInfoDisplay.image.src = oGameImageTimeeInfoDisplay.src;
+
 let oGameMenuMenuBar = {
   x: 0,
   y: 0,
@@ -67,6 +124,7 @@ let oGameMenuMenuBar = {
   imagePressed: new Image(),
   srcPressed: "./assets/img/gameMenuBarPressed.webp",
 };
+// TODO
 oGameMenuMenuBar.image.src = oGameMenuMenuBar.src;
 oGameMenuMenuBar.imagePressed.src = oGameMenuMenuBar.srcPressed;
 
@@ -80,6 +138,7 @@ let oGameMenuMenuX = {
   imagePressed: new Image(),
   srcPressed: "./assets/img/gameMenuXPressed.webp",
 };
+// TODO
 oGameMenuMenuX.image.src = oGameMenuMenuX.src;
 oGameMenuMenuX.imagePressed.src = oGameMenuMenuX.srcPressed;
 
@@ -93,10 +152,14 @@ function gameLoop() {
 function gameDisplay() {
   oContext.drawImage(oGameBg, 0, 0);
 
-  // DISPLAY CABLES
+  // AFFICHER CABLES
   drawCable(oCable1);
   drawCable(oCable2);
   drawCable(oCable3);
+
+  // AFFICHER ÉCRANS
+  gameDrawTimeeDisplay();
+  gameDrawTimeeInfoDisplay();
 
   drawGameMenuBar();
 
@@ -108,6 +171,47 @@ function gameDisplay() {
 function drawCable(data) {
   if (data.visible) {
     oContext.drawImage(data.image, data.x, data.y, data.width, data.height);
+  }
+}
+
+function gameDrawTimeeDisplay() {
+  for (let i = 0; i < oGameImageTimeeDisplay.pos.length; i++) {
+    let bHover = detectMouse(nMousePosX, nMousePosY, oGameImageTimeeDisplay.pos[i]);
+
+    if (bHover) {
+      oGameImageTimeeDisplay.image.src = oGameImageTimeeDisplay.srcHover;
+      console.log("Image changée");
+    } else {
+      oGameImageTimeeDisplay.image.src = oGameImageTimeeDisplay.src;
+    }
+
+    oContext.drawImage(
+      oGameImageTimeeDisplay.image,
+      oGameImageTimeeDisplay.pos[i].x,
+      oGameImageTimeeDisplay.pos[i].y,
+      oGameImageTimeeDisplay.pos[i].width,
+      oGameImageTimeeDisplay.pos[i].height,
+    );
+  }
+}
+
+function gameDrawTimeeInfoDisplay() {
+  for (let i = 0; i < oGameImageTimeeInfoDisplay.pos.length; i++) {
+    let bHover = detectMouse(nMousePosX, nMousePosY, oGameImageTimeeInfoDisplay.pos[i]);
+
+    if (bHover) {
+      oGameImageTimeeInfoDisplay.image.src = oGameImageTimeeInfoDisplay.srcHover;
+    } else {
+      oGameImageTimeeInfoDisplay.image.src = oGameImageTimeeInfoDisplay.src;
+    }
+
+    oContext.drawImage(
+      oGameImageTimeeInfoDisplay.image,
+      oGameImageTimeeInfoDisplay.pos[i].x,
+      oGameImageTimeeInfoDisplay.pos[i].y,
+      oGameImageTimeeInfoDisplay.pos[i].width,
+      oGameImageTimeeInfoDisplay.pos[i].height,
+    );
   }
 }
 
