@@ -158,10 +158,10 @@ function genGamble() {
       let nCommon = oUpgrades.all.filter((x) => x.rarity === "common").length;
       let nRare = oUpgrades.all.filter((x) => x.rarity === "rare").length;
       let nLegendary = oUpgrades.all.filter((x) => x.rarity === "legendary").length;
-
-      if (nGenRngFinal > 11) {
+      console.log(nGenRngFinal);
+      if (nGenRngFinal > 11 + nLuckBoost) {
         nID = Math.floor(Math.random() * nCommon);
-      } else if (nGenRngFinal > 1) {
+      } else if (nGenRngFinal > 1 + nLuckBoost) {
         nID = nCommon + Math.floor(Math.random() * nRare);
       } else {
         nID = nCommon + nRare + Math.floor(Math.random() * nLegendary);
@@ -182,12 +182,12 @@ function genGamble() {
           break;
         case "green":
           // Tu as pas plus de chance après le lvl 50. Non le joueur ne le sait pas >:D
-          if (oUpgrades.all[nID].level != 50) {
-            nLuckBoost = (oUpgrades.all[nID].level + 1) * 0.5;
+          if (oUpgrades.all[nID].level <= 50) {
+            nLuckBoost = oUpgrades.all[nID].level * 0.5 + 1;
           }
           break;
         case "golden":
-          nGlobalMultiplier = (oUpgrades.all[nID].level + 1) * 0.5;
+          nGlobalMultiplier = oUpgrades.all[nID].level * 0.5 + 1.5;
           break;
       }
     }

@@ -316,12 +316,12 @@ function loadPersistanceKeys() {
             break;
           case "green":
             // Tu as pas plus de chance après le lvl 50. Non le joueur ne le sait pas >:D
-            if (oUpgrades.all[i].level != 50) {
-              nLuckBoost = (oUpgrades.all[i].level + 1) * 0.5;
+            if (oUpgrades.all[i].level <= 50) {
+              nLuckBoost = oUpgrades.all[i].level * 0.5 + 1;
             }
             break;
           case "golden":
-            nGlobalMultiplier = (oUpgrades.all[i].level + 1) * 0.5;
+            nGlobalMultiplier = oUpgrades.all[i].level * 0.5 + 1.5;
             break;
         }
       }
